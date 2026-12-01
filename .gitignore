@@ -1,0 +1,15 @@
+﻿# Dependencies & Frontend build
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Rust / Tauri
+/src-tauri/target/
+/src-tauri/gen/
+
+# SQLite & logs
+*.db
+*.db-wal
+*.db-shm
+*.log
