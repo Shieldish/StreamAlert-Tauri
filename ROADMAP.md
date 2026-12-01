@@ -1,4 +1,4 @@
-﻿# StreamAlert v2 (Tauri 2) — Cahier des charges et Roadmap
+# StreamAlert v2 (Tauri 2) — Cahier des charges et Roadmap
 
 **Version :** 2.0  
 **Plateforme cible :** Windows 11  
@@ -58,40 +58,40 @@ StreamAlert-Tauri/
 ## 3. Feuille de route de développement
 
 ### Phase 1 — Initialisation Tauri 2
-- [ ] Vérifier Node.js, npm, Rust et Cargo.
-- [ ] Initialiser le projet Tauri 2 (`create-tauri-app` ou `npm` + `@tauri-apps/cli`).
-- [ ] Configurer l'icône de l'application (`npx tauri icon`).
+- [x] Vérifier Node.js, npm, Rust et Cargo.
+- [x] Initialiser le projet Tauri 2 (`create-tauri-app` ou `npm` + `@tauri-apps/cli`).
+- [x] Configurer l'icône de l'application (`npx tauri icon`).
 - [ ] Vérifier le lancement en mode dev (`npm run tauri dev`).
 
 ### Phase 2 — Base de données SQLite & Modèles Rust
-- [ ] Configurer SQLite (`rusqlite` + `bundled`) et les migrations.
-- [ ] Définir les modèles (`Event`, `Reminder`, `Settings` avec `Africa/Lome`).
-- [ ] Implémenter les repositories CRUD et le préchargement des streams WoWS.
-- [ ] Tester la persistance SQLite.
+- [x] Configurer SQLite (`rusqlite` + `bundled`) et les migrations.
+- [x] Définir les modèles (`Event`, `Reminder`, `Settings` avec `Africa/Lome`).
+- [x] Implémenter les repositories CRUD et le préchargement des streams WoWS.
+- [x] Tester la persistance SQLite.
 
 ### Phase 3 — Commandes Tauri & Logique métier
-- [ ] Exposer les commandes `#[tauri::command]` (CRUD événements, paramètres, historique).
-- [ ] Implémenter le service d'import/export `.ics` avec `tauri-plugin-dialog`.
-- [ ] Valider les dates/heures et fuseaux horaires (`chrono-tz`).
+- [x] Exposer les commandes `#[tauri::command]` (CRUD événements, paramètres, historique).
+- [x] Implémenter le service d'import/export `.ics` avec `tauri-plugin-dialog`.
+- [x] Valider les dates/heures et fuseaux horaires (`chrono-tz`).
 
 ### Phase 4 — Scheduler & Notifications Windows (Tauri 2)
-- [ ] Intégrer `tauri-plugin-notification`.
-- [ ] Lancer le `ReminderScheduler` en tâche de fond Tokio au démarrage de Tauri.
-- [ ] Gérer les rappels manqués après redémarrage et l'anti-doublon.
-- [ ] Émettre des événements Tauri vers le frontend lors d'un rappel.
+- [x] Intégrer `tauri-plugin-notification`.
+- [x] Lancer le `ReminderScheduler` en tâche de fond Tokio au démarrage de Tauri.
+- [x] Gérer les rappels manqués après redémarrage et l'anti-doublon.
+- [x] Émettre des événements Tauri vers le frontend lors d'un rappel.
 
 ### Phase 5 — Interface Web moderne (Frontend)
-- [ ] Créer la navigation (Dashboard, Événements, Paramètres).
-- [ ] Développer le Dashboard avec compte à rebours temps réel.
-- [ ] Développer les formulaires d'événements, rappels et import/export `.ics`.
-- [ ] Ajouter le thème clair/sombre et les paramètres.
+- [x] Créer la navigation (Dashboard, Événements, Paramètres).
+- [x] Développer le Dashboard avec compte à rebours temps réel.
+- [x] Développer les formulaires d'événements, rappels et import/export `.ics`.
+- [x] Ajouter le thème clair/sombre et les paramètres.
 
 ### Phase 6 — System Tray & Démarrage automatique
-- [ ] Configurer le Tray Tauri 2 (Ouvrir, Prochains événements, Pause notifications, Quitter).
-- [ ] Intercepter la fermeture de fenêtre pour masquer dans le Tray.
-- [ ] Intégrer `tauri-plugin-autostart`.
+- [x] Configurer le Tray Tauri 2 (Ouvrir, Prochains événements, Pause notifications, Quitter).
+- [x] Intercepter la fermeture de fenêtre pour masquer dans le Tray.
+- [x] Intégrer `tauri-plugin-autostart`.
 
 ### Phase 7 — Tests & Distribution
-- [ ] Tests unitaires et d'intégration Rust.
-- [ ] Build de production (`npm run tauri build` -> `.exe` + installateur NSIS/MSI).
-- [ ] Publier sur un nouveau dépôt GitHub dédié.
+- [x] Tests unitaires et d'intégration Rust.
+- [x] Build de production (`npm run tauri build` -> `.exe` + installateur NSIS/MSI).
+- [x] Publier sur un nouveau dépôt GitHub dédié.
