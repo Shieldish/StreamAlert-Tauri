@@ -2,6 +2,11 @@
 
 Toutes les modifications notables de **StreamAlert v2** sont documentées ici.
 
+## [2.1.1] - 2026-12-01
+### Améliorations
+- Ajout d'une fenêtre de confirmation modale avant la suppression d'un événement.
+- Message d'état clair en français lorsqu'aucune release n'est encore publiée sur GitHub lors de la vérification des mises à jour.
+
 ## [2.1.0] - 2026-12-01
 ### Ajouts
 - Préchargement complet des **22 événements et streams World of Warships 15.11** (streams des fêtes régionaux & anglais, *Armchair Admirals*, Drops hebdomadaires d'hiver semaines 1–6, Drops CC et activités Discord).

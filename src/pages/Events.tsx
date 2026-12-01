@@ -47,6 +47,8 @@ export function Events({
   const [filter, setFilter] = useState<"all" | "active" | "wows">("all");
   const [modalOpen, setModalOpen] = useState(false);
   const [editingEvent, setEditingEvent] = useState<Event | null>(null);
+  const [eventToDelete, setEventToDelete] = useState<Event | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const filtered = events.filter((ev) => {
     const matchesSearch =
@@ -259,7 +261,7 @@ export function Events({
                   <button
                     className="btn btn-sm btn-danger"
                     title="Supprimer"
-                    onClick={() => onDelete(ev.id)}
+                    onClick={() => setEventToDelete(ev)}
                   >
                     <Trash2 size={14} />
                   </button>
@@ -279,6 +281,64 @@ export function Events({
           onClose={() => setModalOpen(false)}
           onSave={handleSaveModal}
         />
+      )}
+
+      {eventToDelete && (
+        <div
+          className="modal-backdrop"
+          onClick={() => !deleting && setEventToDelete(null)}
+        >
+          <div
+            className="modal"
+            style={{ maxWidth: 420 }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 style={{ margin: "0 0 10px", fontSize: 18 }}>
+              Confirmer la suppression
+            </h2>
+            <p
+              style={{
+                margin: "0 0 18px",
+                fontSize: 14,
+                color: "var(--text-secondary)",
+                lineHeight: 1.5,
+              }}
+            >
+              Voulez-vous vraiment supprimer l'événement{" "}
+              <strong style={{ color: "var(--text-primary)" }}>
+                {eventToDelete.title}
+              </strong>{" "}
+              ? Cette action est irréversible.
+            </p>
+            <div className="actions-row" style={{ justifyContent: "flex-end" }}>
+              <button
+                type="button"
+                className="btn"
+                disabled={deleting}
+                onClick={() => setEventToDelete(null)}
+              >
+                Annuler
+              </button>
+              <button
+                type="button"
+                className="btn btn-danger"
+                disabled={deleting}
+                onClick={async () => {
+                  setDeleting(true);
+                  try {
+                    await onDelete(eventToDelete.id);
+                    setEventToDelete(null);
+                  } finally {
+                    setDeleting(false);
+                  }
+                }}
+              >
+                <Trash2 size={14} />
+                {deleting ? "Suppression..." : "Supprimer"}
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

@@ -41,7 +41,14 @@ export function Settings({
         setUpdateStatus(`Vous utilisez déjà la dernière version (v${appVersion}).`);
       }
     } catch (err) {
-      setUpdateStatus(`Impossible de vérifier les mises à jour : ${String(err)}`);
+      const msg = String(err);
+      if (msg.includes("release JSON") || msg.includes("404")) {
+        setUpdateStatus(
+          `Aucune mise à jour publiée sur GitHub pour le moment (v${appVersion} est à jour).`
+        );
+      } else {
+        setUpdateStatus(`Impossible de vérifier les mises à jour : ${msg}`);
+      }
     } finally {
       setCheckingUpdate(false);
     }
