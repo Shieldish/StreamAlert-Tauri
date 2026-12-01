@@ -72,11 +72,16 @@ pub fn check_and_dispatch_reminders(app: &AppHandle, db: &Database) -> Result<()
                     )
                 };
 
+                if settings.sound_enabled {
+                    crate::services::sound::play_notification_chime();
+                }
+
                 if let Err(e) = app
                     .notification()
                     .builder()
                     .title(&notif_title)
                     .body(&notif_body)
+                    .sound("Default")
                     .show()
                 {
                     warn!("Échec notification Windows : {}", e);

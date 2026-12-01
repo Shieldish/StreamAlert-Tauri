@@ -20,6 +20,7 @@ const DEFAULT_SETTINGS: AppSettings = {
   defaultReminderOffsets: [15, 10, 5, 0],
   notificationsEnabled: true,
   notificationsPaused: false,
+  soundEnabled: true,
   autostartEnabled: false,
   minimizeToTray: true,
   theme: "dark",

@@ -60,6 +60,7 @@ export interface AppSettings {
   defaultReminderOffsets: number[];
   notificationsEnabled: boolean;
   notificationsPaused: boolean;
+  soundEnabled: boolean;
   autostartEnabled: boolean;
   minimizeToTray: boolean;
   theme: "dark" | "light";

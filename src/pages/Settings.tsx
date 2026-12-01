@@ -139,6 +139,23 @@ export function Settings({
 
         <div className="settings-row">
           <div>
+            <div style={{ fontWeight: 600, fontSize: 14 }}>Sonnerie de notification</div>
+            <div style={{ fontSize: 12, color: "var(--text-secondary)" }}>
+              Joue une sonnerie audio à chaque alerte de rappel
+            </div>
+          </div>
+          <label className="switch">
+            <input
+              type="checkbox"
+              checked={settings.soundEnabled}
+              onChange={(e) => update({ soundEnabled: e.target.checked })}
+            />
+            <span className="slider" />
+          </label>
+        </div>
+
+        <div className="settings-row">
+          <div>
             <div style={{ fontWeight: 600, fontSize: 14 }}>Pause des notifications</div>
             <div style={{ fontSize: 12, color: "var(--text-secondary)" }}>
               Suspend temporairement toutes les alertes (synchronisé avec le Tray)

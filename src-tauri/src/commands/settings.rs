@@ -36,11 +36,17 @@ pub fn list_timezones() -> Vec<&'static str> {
 }
 
 #[tauri::command]
-pub fn test_notification(app: AppHandle) -> Result<(), String> {
+pub fn test_notification(app: AppHandle, db: State<'_, Database>) -> Result<(), String> {
+    let settings = db.get_settings().unwrap_or_default();
+    if settings.sound_enabled {
+        crate::services::sound::play_notification_chime();
+    }
+
     app.notification()
         .builder()
         .title("StreamAlert v2 — Test de notification")
-        .body("Les notifications Windows natives fonctionnent correctement !")
+        .body("Les notifications Windows natives avec sonnerie fonctionnent correctement !")
+        .sound("Default")
         .show()
         .map_err(|e| format!("Échec de l'envoi de la notification : {}", e))
 }
