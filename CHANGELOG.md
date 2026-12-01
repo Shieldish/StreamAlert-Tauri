@@ -2,6 +2,10 @@
 
 Toutes les modifications notables de **StreamAlert v2** sont documentées ici.
 
+## [2.2.1] - 2026-12-01
+### Corrections
+- Correction de l'ouverture des liens externes (Twitch, Discord, YouTube) dans le navigateur par défaut via la commande Rust `open_external_url`.
+
 ## [2.2.0] - 2026-12-01
 ### Ajouts
 - Regroupement des streams et événements par date (avec affichage de l'heure locale) sur le Tableau de bord et la page Événements.

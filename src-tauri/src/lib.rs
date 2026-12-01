@@ -66,6 +66,7 @@ pub fn run() {
             commands::settings::save_settings,
             commands::settings::list_timezones,
             commands::settings::test_notification,
+            commands::settings::open_external_url,
             commands::ics::import_ics_file,
             commands::ics::export_ics_file,
         ])

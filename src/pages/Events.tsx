@@ -10,6 +10,7 @@ import {
   Trash2,
   Upload,
 } from "lucide-react";
+import { api } from "../api/tauri";
 import type { AppSettings, CreateEventInput, Event, UpdateEventInput } from "../types";
 import { EventDetailModal } from "../components/EventDetailModal";
 import { EventModal } from "../components/EventModal";
@@ -282,15 +283,14 @@ export function Events({
                         onClick={(e) => e.stopPropagation()}
                       >
                         {ev.url && (
-                          <a
-                            href={ev.url}
-                            target="_blank"
-                            rel="noreferrer"
+                          <button
+                            type="button"
                             className="btn btn-sm"
                             title="Ouvrir le lien"
+                            onClick={() => void api.openUrl(ev.url!)}
                           >
                             <ExternalLink size={14} />
-                          </a>
+                          </button>
                         )}
                         <label className="switch" title={ev.isActive ? "Désactiver" : "Activer"}>
                           <input

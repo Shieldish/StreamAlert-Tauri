@@ -1,4 +1,5 @@
 import { Bell, Calendar, Clock, ExternalLink, Globe, Info, X } from "lucide-react";
+import { api } from "../api/tauri";
 import type { Event } from "../types";
 import { formatCountdown, formatDateTimeInTz, formatTimeInTz } from "../utils/date";
 
@@ -111,16 +112,15 @@ export function EventDetailModal({
 
         {event.url && (
           <div style={{ marginBottom: 16 }}>
-            <a
-              href={event.url}
-              target="_blank"
-              rel="noreferrer"
+            <button
+              type="button"
               className="btn btn-primary"
-              style={{ textDecoration: "none", width: "100%", justifyContent: "center" }}
+              style={{ width: "100%", justifyContent: "center" }}
+              onClick={() => void api.openUrl(event.url!)}
             >
               <ExternalLink size={15} />
               Ouvrir le lien du stream ({event.url})
-            </a>
+            </button>
           </div>
         )}
 

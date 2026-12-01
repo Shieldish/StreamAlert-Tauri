@@ -23,6 +23,7 @@ export const api = {
   saveSettings: (settings: AppSettings) => invoke<AppSettings>("save_settings", { settings }),
   listTimezones: () => invoke<string[]>("list_timezones"),
   testNotification: () => invoke<void>("test_notification"),
+  openUrl: (url: string) => invoke<void>("open_external_url", { url }),
   importIcsFile: (path: string) => invoke<Event[]>("import_ics_file", { path }),
   exportIcsFile: (path: string) => invoke<number>("export_ics_file", { path }),
 

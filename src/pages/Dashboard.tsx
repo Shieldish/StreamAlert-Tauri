@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Bell, CalendarClock, ExternalLink, History, Radio } from "lucide-react";
+import { api } from "../api/tauri";
 import { EventDetailModal } from "../components/EventDetailModal";
 import type { AppSettings, Event, ReminderLog } from "../types";
 import {
@@ -88,17 +89,17 @@ export function Dashboard({
               {formatDateTimeInTz(nextEvent.startTime, settings.timezone)}
             </div>
             {nextEvent.url && (
-              <a
-                href={nextEvent.url}
-                target="_blank"
-                rel="noreferrer"
+              <button
+                type="button"
                 className="btn btn-sm"
-                style={{ textDecoration: "none" }}
-                onClick={(e) => e.stopPropagation()}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  void api.openUrl(nextEvent.url!);
+                }}
               >
                 <ExternalLink size={13} />
                 Ouvrir le lien
-              </a>
+              </button>
             )}
           </div>
           <div style={{ textAlign: "right" }}>

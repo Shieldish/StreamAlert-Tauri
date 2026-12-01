@@ -36,6 +36,29 @@ pub fn list_timezones() -> Vec<&'static str> {
 }
 
 #[tauri::command]
+pub fn open_external_url(url: String) -> Result<(), String> {
+    let trimmed = url.trim();
+    if !trimmed.starts_with("http://") && !trimmed.starts_with("https://") {
+        return Err("URL invalide : doit commencer par http:// ou https://".to_string());
+    }
+
+    #[cfg(target_os = "windows")]
+    {
+        std::process::Command::new("cmd")
+            .args(["/C", "start", "", trimmed])
+            .spawn()
+            .map_err(|e| format!("Impossible d'ouvrir le lien : {}", e))?;
+    }
+
+    #[cfg(not(target_os = "windows"))]
+    {
+        let _ = trimmed;
+    }
+
+    Ok(())
+}
+
+#[tauri::command]
 pub fn test_notification(app: AppHandle, db: State<'_, Database>) -> Result<(), String> {
     let settings = db.get_settings().unwrap_or_default();
     if settings.sound_enabled {
