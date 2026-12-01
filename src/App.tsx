@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { getVersion } from "@tauri-apps/api/app";
 import { Bell, Calendar, LayoutDashboard, Settings as SettingsIcon } from "lucide-react";
 import { api } from "./api/tauri";
 import { Dashboard } from "./pages/Dashboard";
@@ -34,6 +35,7 @@ export function App() {
   const [settings, setSettings] = useState<AppSettings>(DEFAULT_SETTINGS);
   const [timezones, setTimezones] = useState<string[]>(["Africa/Lome", "UTC", "Europe/Paris"]);
   const [now, setNow] = useState(() => new Date());
+  const [appVersion, setAppVersion] = useState("2.1.0");
   const [toast, setToast] = useState<{ title: string; body: string } | null>(null);
 
   const showToast = useCallback((title: string, body: string) => {
@@ -58,6 +60,7 @@ export function App() {
 
   useEffect(() => {
     void refreshAll();
+    void getVersion().then(setAppVersion).catch(() => {});
   }, [refreshAll]);
 
   useEffect(() => {
@@ -158,7 +161,7 @@ export function App() {
           </div>
           <div>
             <div className="brand-title">StreamAlert</div>
-            <div className="brand-sub">v2.0 • Tauri 2</div>
+            <div className="brand-sub">v{appVersion} • Tauri 2</div>
           </div>
         </div>
 
@@ -226,6 +229,7 @@ export function App() {
           <Settings
             settings={settings}
             timezones={timezones}
+            appVersion={appVersion}
             onSave={handleSaveSettings}
             onTestNotification={handleTestNotification}
             onClearLogs={handleClearLogs}

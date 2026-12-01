@@ -1,0 +1,18 @@
+# Changelog
+
+Toutes les modifications notables de **StreamAlert v2** sont documentées ici.
+
+## [2.1.0] - 2026-12-01
+### Ajouts
+- Préchargement complet des **22 événements et streams World of Warships 15.11** (streams des fêtes régionaux & anglais, *Armchair Admirals*, Drops hebdomadaires d'hiver semaines 1–6, Drops CC et activités Discord).
+- **Sonnerie audio native** (`winmm::PlaySoundW`) jouée à chaque rappel et lors du test de notification, avec interrupteur dans les Paramètres.
+- **Système de mise à jour intégrée** (`tauri-plugin-updater` + `tauri-plugin-process`) avec vérification et installation en un clic depuis les Paramètres.
+- **Gestion automatique du versioning** (`npm run version:patch|minor|major`) synchronisant `package.json`, `tauri.conf.json` et `Cargo.toml`.
+
+## [2.0.0] - 2026-12-01
+### Ajouts
+- Architecture complète Tauri 2 (Backend Rust + Frontend React/TypeScript).
+- Persistance locale SQLite (`events`, `reminder_logs`, `settings`) avec fuseau horaire `Africa/Lome` par défaut.
+- Planificateur Tokio (`ReminderScheduler`) avec anti-doublon et gestion des rappels manqués.
+- Import/Export iCalendar (`.ics`).
+- System Tray natif, réduction dans le Tray à la fermeture et démarrage automatique Windows (`autostart`).

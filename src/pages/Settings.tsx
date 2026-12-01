@@ -1,9 +1,13 @@
-import { BellRing, Moon, Sun, Trash2 } from "lucide-react";
+import { useState } from "react";
+import { check, type Update } from "@tauri-apps/plugin-updater";
+import { relaunch } from "@tauri-apps/plugin-process";
+import { BellRing, Download, Moon, RefreshCw, Sun, Trash2 } from "lucide-react";
 import type { AppSettings } from "../types";
 
 interface SettingsProps {
   settings: AppSettings;
   timezones: string[];
+  appVersion: string;
   onSave: (next: AppSettings) => Promise<void>;
   onTestNotification: () => Promise<void>;
   onClearLogs: () => Promise<void>;
@@ -14,10 +18,47 @@ const OFFSET_OPTIONS = [60, 30, 15, 10, 5, 0];
 export function Settings({
   settings,
   timezones,
+  appVersion,
   onSave,
   onTestNotification,
   onClearLogs,
 }: SettingsProps) {
+  const [checkingUpdate, setCheckingUpdate] = useState(false);
+  const [installingUpdate, setInstallingUpdate] = useState(false);
+  const [availableUpdate, setAvailableUpdate] = useState<Update | null>(null);
+  const [updateStatus, setUpdateStatus] = useState<string | null>(null);
+
+  const handleCheckUpdate = async () => {
+    setCheckingUpdate(true);
+    setUpdateStatus(null);
+    try {
+      const update = await check();
+      if (update) {
+        setAvailableUpdate(update);
+        setUpdateStatus(`Nouvelle version disponible : v${update.version}`);
+      } else {
+        setAvailableUpdate(null);
+        setUpdateStatus(`Vous utilisez déjà la dernière version (v${appVersion}).`);
+      }
+    } catch (err) {
+      setUpdateStatus(`Impossible de vérifier les mises à jour : ${String(err)}`);
+    } finally {
+      setCheckingUpdate(false);
+    }
+  };
+
+  const handleInstallUpdate = async () => {
+    if (!availableUpdate) return;
+    setInstallingUpdate(true);
+    setUpdateStatus("Téléchargement et installation de la mise à jour...");
+    try {
+      await availableUpdate.downloadAndInstall();
+      await relaunch();
+    } catch (err) {
+      setUpdateStatus(`Erreur lors de la mise à jour : ${String(err)}`);
+      setInstallingUpdate(false);
+    }
+  };
   const update = (patch: Partial<AppSettings>) => {
     void onSave({ ...settings, ...patch });
   };
@@ -218,6 +259,42 @@ export function Settings({
             <Trash2 size={14} />
             Vider l'historique
           </button>
+        </div>
+      </div>
+
+      <div className="card" style={{ marginTop: 20 }}>
+        <h3 className="section-title">Mises à jour & Version</h3>
+
+        <div className="settings-row">
+          <div>
+            <div style={{ fontWeight: 600, fontSize: 14 }}>
+              Version actuelle : v{appVersion}
+            </div>
+            <div style={{ fontSize: 12, color: "var(--text-secondary)" }}>
+              {updateStatus ??
+                "Vérifiez automatiquement les nouvelles versions publiées sur GitHub."}
+            </div>
+          </div>
+          <div className="actions-row">
+            <button
+              className="btn btn-sm"
+              onClick={handleCheckUpdate}
+              disabled={checkingUpdate || installingUpdate}
+            >
+              <RefreshCw size={14} />
+              {checkingUpdate ? "Vérification..." : "Vérifier les mises à jour"}
+            </button>
+            {availableUpdate && (
+              <button
+                className="btn btn-sm btn-primary"
+                onClick={handleInstallUpdate}
+                disabled={installingUpdate}
+              >
+                <Download size={14} />
+                {installingUpdate ? "Installation..." : `Installer v${availableUpdate.version}`}
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </div>
