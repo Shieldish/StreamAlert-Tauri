@@ -353,6 +353,41 @@ body,
   opacity: 0.55;
 }
 
+.event-item.clickable {
+  cursor: pointer;
+}
+
+.date-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.date-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.time-pill {
+  min-width: 58px;
+  text-align: center;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
 .badge {
   display: inline-flex;
   align-items: center;

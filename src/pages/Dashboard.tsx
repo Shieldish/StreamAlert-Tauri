@@ -1,6 +1,14 @@
+import { useState } from "react";
 import { Bell, CalendarClock, ExternalLink, History, Radio } from "lucide-react";
+import { EventDetailModal } from "../components/EventDetailModal";
 import type { AppSettings, Event, ReminderLog } from "../types";
-import { formatCountdown, formatDateTimeInTz } from "../utils/date";
+import {
+  formatCountdown,
+  formatDateGroupKey,
+  formatDateGroupLabel,
+  formatDateTimeInTz,
+  formatTimeInTz,
+} from "../utils/date";
 
 interface DashboardProps {
   events: Event[];
@@ -17,6 +25,8 @@ export function Dashboard({
   nowMs,
   onNavigateEvents,
 }: DashboardProps) {
+  const [detailEvent, setDetailEvent] = useState<Event | null>(null);
+
   const activeEvents = events.filter((ev) => ev.isActive);
   const upcomingEvents = activeEvents
     .filter((ev) => !formatCountdown(ev.startTime, nowMs).isPast)
@@ -24,6 +34,23 @@ export function Dashboard({
 
   const nextEvent = upcomingEvents[0] ?? null;
   const nextCountdown = nextEvent ? formatCountdown(nextEvent.startTime, nowMs) : null;
+
+  const groupedUpcoming = upcomingEvents.slice(0, 8).reduce<
+    Array<{ key: string; label: string; items: Event[] }>
+  >((groups, ev) => {
+    const key = formatDateGroupKey(ev.startTime, settings.timezone);
+    const existing = groups.find((g) => g.key === key);
+    if (existing) {
+      existing.items.push(ev);
+    } else {
+      groups.push({
+        key,
+        label: formatDateGroupLabel(ev.startTime, settings.timezone, nowMs),
+        items: [ev],
+      });
+    }
+    return groups;
+  }, []);
 
   return (
     <div>
@@ -46,7 +73,11 @@ export function Dashboard({
       </div>
 
       {nextEvent && nextCountdown ? (
-        <div className="hero-card">
+        <div
+          className="hero-card"
+          style={{ cursor: "pointer" }}
+          onClick={() => setDetailEvent(nextEvent)}
+        >
           <div style={{ flex: 1, minWidth: 260 }}>
             <div className="badge badge-accent" style={{ marginBottom: 10 }}>
               <Radio size={12} />
@@ -63,6 +94,7 @@ export function Dashboard({
                 rel="noreferrer"
                 className="btn btn-sm"
                 style={{ textDecoration: "none" }}
+                onClick={(e) => e.stopPropagation()}
               >
                 <ExternalLink size={13} />
                 Ouvrir le lien
@@ -114,27 +146,39 @@ export function Dashboard({
             <CalendarClock size={16} />
             Prochains événements
           </h3>
-          {upcomingEvents.length === 0 ? (
+          {groupedUpcoming.length === 0 ? (
             <p style={{ color: "var(--text-muted)", fontSize: 13 }}>Aucun événement planifié.</p>
           ) : (
-            <div className="event-list">
-              {upcomingEvents.slice(0, 5).map((ev) => {
-                const cd = formatCountdown(ev.startTime, nowMs);
-                return (
-                  <div key={ev.id} className="event-item">
-                    <div>
-                      <div style={{ fontWeight: 600, fontSize: 14 }}>{ev.title}</div>
-                      <div style={{ fontSize: 12, color: "var(--text-secondary)", marginTop: 3 }}>
-                        {formatDateTimeInTz(ev.startTime, settings.timezone)}
+            groupedUpcoming.map((group) => (
+              <div key={group.key} className="date-group">
+                <div className="date-group-header">
+                  <span>{group.label}</span>
+                  <span className="badge badge-accent">{group.items.length}</span>
+                </div>
+                <div className="event-list">
+                  {group.items.map((ev) => {
+                    const cd = formatCountdown(ev.startTime, nowMs);
+                    return (
+                      <div
+                        key={ev.id}
+                        className="event-item clickable"
+                        onClick={() => setDetailEvent(ev)}
+                      >
+                        <div className="time-pill">
+                          {formatTimeInTz(ev.startTime, settings.timezone)}
+                        </div>
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          <div style={{ fontWeight: 600, fontSize: 14 }}>{ev.title}</div>
+                        </div>
+                        <span className={`badge ${cd.isLive ? "badge-danger" : "badge-accent"}`}>
+                          {cd.label}
+                        </span>
                       </div>
-                    </div>
-                    <span className={`badge ${cd.isLive ? "badge-danger" : "badge-accent"}`}>
-                      {cd.label}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ))
           )}
         </div>
 
@@ -172,6 +216,15 @@ export function Dashboard({
           )}
         </div>
       </div>
+
+      {detailEvent && (
+        <EventDetailModal
+          event={detailEvent}
+          timezone={settings.timezone}
+          nowMs={nowMs}
+          onClose={() => setDetailEvent(null)}
+        />
+      )}
     </div>
   );
 }

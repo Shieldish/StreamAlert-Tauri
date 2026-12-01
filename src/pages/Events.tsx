@@ -11,8 +11,14 @@ import {
   Upload,
 } from "lucide-react";
 import type { AppSettings, CreateEventInput, Event, UpdateEventInput } from "../types";
+import { EventDetailModal } from "../components/EventDetailModal";
 import { EventModal } from "../components/EventModal";
-import { formatCountdown, formatDateTimeInTz } from "../utils/date";
+import {
+  formatCountdown,
+  formatDateGroupKey,
+  formatDateGroupLabel,
+  formatTimeInTz,
+} from "../utils/date";
 
 interface EventsProps {
   events: Event[];
@@ -47,18 +53,39 @@ export function Events({
   const [filter, setFilter] = useState<"all" | "active" | "wows">("all");
   const [modalOpen, setModalOpen] = useState(false);
   const [editingEvent, setEditingEvent] = useState<Event | null>(null);
+  const [detailEvent, setDetailEvent] = useState<Event | null>(null);
   const [eventToDelete, setEventToDelete] = useState<Event | null>(null);
   const [deleting, setDeleting] = useState(false);
 
-  const filtered = events.filter((ev) => {
-    const matchesSearch =
-      ev.title.toLowerCase().includes(search.toLowerCase()) ||
-      ev.description.toLowerCase().includes(search.toLowerCase());
-    if (!matchesSearch) return false;
-    if (filter === "active") return ev.isActive;
-    if (filter === "wows") return ev.category === "wows_stream" || ev.isPreloaded;
-    return true;
-  });
+  const filtered = events
+    .filter((ev) => {
+      const matchesSearch =
+        ev.title.toLowerCase().includes(search.toLowerCase()) ||
+        ev.description.toLowerCase().includes(search.toLowerCase());
+      if (!matchesSearch) return false;
+      if (filter === "active") return ev.isActive;
+      if (filter === "wows") return ev.category === "wows_stream" || ev.isPreloaded;
+      return true;
+    })
+    .sort((a, b) => new Date(a.startTime).getTime() - new Date(b.startTime).getTime());
+
+  const groupedByDate = filtered.reduce<Array<{ key: string; label: string; items: Event[] }>>(
+    (groups, ev) => {
+      const key = formatDateGroupKey(ev.startTime, settings.timezone);
+      const existing = groups.find((g) => g.key === key);
+      if (existing) {
+        existing.items.push(ev);
+      } else {
+        groups.push({
+          key,
+          label: formatDateGroupLabel(ev.startTime, settings.timezone, nowMs),
+          items: [ev],
+        });
+      }
+      return groups;
+    },
+    []
+  );
 
   const handleSaveModal = async (data: CreateEventInput | UpdateEventInput, isEdit: boolean) => {
     if (isEdit) {
@@ -183,94 +210,136 @@ export function Events({
         </div>
       </div>
 
-      <div className="event-list">
-        {filtered.length === 0 ? (
+      <div>
+        {groupedByDate.length === 0 ? (
           <div className="card" style={{ textAlign: "center", padding: 36 }}>
             <p style={{ margin: 0, color: "var(--text-secondary)" }}>
               Aucun événement ne correspond à votre recherche.
             </p>
           </div>
         ) : (
-          filtered.map((ev) => {
-            const cd = formatCountdown(ev.startTime, nowMs);
-            return (
-              <div key={ev.id} className={`event-item ${ev.isActive ? "" : "inactive"}`}>
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                    <span style={{ fontWeight: 700, fontSize: 15 }}>{ev.title}</span>
-                    {ev.isPreloaded && <span className="badge badge-accent">WoWS</span>}
-                    <span
-                      className={`badge ${
-                        cd.isLive
-                          ? "badge-danger"
-                          : cd.isPast
-                            ? "badge-warning"
-                            : "badge-success"
-                      }`}
-                    >
-                      {cd.label}
-                    </span>
-                  </div>
-                  {ev.description && (
-                    <div
-                      style={{
-                        fontSize: 12,
-                        color: "var(--text-secondary)",
-                        marginTop: 4,
-                      }}
-                    >
-                      {ev.description}
-                    </div>
-                  )}
-                  <div style={{ fontSize: 12, color: "var(--text-muted)", marginTop: 6 }}>
-                    {formatDateTimeInTz(ev.startTime, settings.timezone)} ({ev.timezone}) • Rappels :{" "}
-                    {ev.reminderOffsets.map((m) => `${m}m`).join(", ")}
-                  </div>
-                </div>
-
-                <div className="actions-row">
-                  {ev.url && (
-                    <a
-                      href={ev.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn btn-sm"
-                      title="Ouvrir le lien"
-                    >
-                      <ExternalLink size={14} />
-                    </a>
-                  )}
-                  <label className="switch" title={ev.isActive ? "Désactiver" : "Activer"}>
-                    <input
-                      type="checkbox"
-                      checked={ev.isActive}
-                      onChange={(e) => onToggle(ev.id, e.target.checked)}
-                    />
-                    <span className="slider" />
-                  </label>
-                  <button
-                    className="btn btn-sm"
-                    title="Modifier"
-                    onClick={() => {
-                      setEditingEvent(ev);
-                      setModalOpen(true);
-                    }}
-                  >
-                    <Edit2 size={14} />
-                  </button>
-                  <button
-                    className="btn btn-sm btn-danger"
-                    title="Supprimer"
-                    onClick={() => setEventToDelete(ev)}
-                  >
-                    <Trash2 size={14} />
-                  </button>
-                </div>
+          groupedByDate.map((group) => (
+            <div key={group.key} className="date-group">
+              <div className="date-group-header">
+                <span>{group.label}</span>
+                <span className="badge badge-accent">{group.items.length}</span>
               </div>
-            );
-          })
+
+              <div className="event-list">
+                {group.items.map((ev) => {
+                  const cd = formatCountdown(ev.startTime, nowMs);
+                  return (
+                    <div
+                      key={ev.id}
+                      className={`event-item clickable ${ev.isActive ? "" : "inactive"}`}
+                      onClick={() => setDetailEvent(ev)}
+                    >
+                      <div className="time-pill">
+                        {formatTimeInTz(ev.startTime, settings.timezone)}
+                      </div>
+
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <div
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 8,
+                            flexWrap: "wrap",
+                          }}
+                        >
+                          <span style={{ fontWeight: 700, fontSize: 15 }}>{ev.title}</span>
+                          {ev.isPreloaded && <span className="badge badge-accent">WoWS</span>}
+                          <span
+                            className={`badge ${
+                              cd.isLive
+                                ? "badge-danger"
+                                : cd.isPast
+                                  ? "badge-warning"
+                                  : "badge-success"
+                            }`}
+                          >
+                            {cd.label}
+                          </span>
+                        </div>
+                        {ev.description && (
+                          <div
+                            style={{
+                              fontSize: 12,
+                              color: "var(--text-secondary)",
+                              marginTop: 4,
+                              overflow: "hidden",
+                              textOverflow: "ellipsis",
+                              whiteSpace: "nowrap",
+                            }}
+                          >
+                            {ev.description}
+                          </div>
+                        )}
+                      </div>
+
+                      <div
+                        className="actions-row"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        {ev.url && (
+                          <a
+                            href={ev.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="btn btn-sm"
+                            title="Ouvrir le lien"
+                          >
+                            <ExternalLink size={14} />
+                          </a>
+                        )}
+                        <label className="switch" title={ev.isActive ? "Désactiver" : "Activer"}>
+                          <input
+                            type="checkbox"
+                            checked={ev.isActive}
+                            onChange={(e) => onToggle(ev.id, e.target.checked)}
+                          />
+                          <span className="slider" />
+                        </label>
+                        <button
+                          className="btn btn-sm"
+                          title="Modifier"
+                          onClick={() => {
+                            setEditingEvent(ev);
+                            setModalOpen(true);
+                          }}
+                        >
+                          <Edit2 size={14} />
+                        </button>
+                        <button
+                          className="btn btn-sm btn-danger"
+                          title="Supprimer"
+                          onClick={() => setEventToDelete(ev)}
+                        >
+                          <Trash2 size={14} />
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ))
         )}
       </div>
+
+      {detailEvent && (
+        <EventDetailModal
+          event={detailEvent}
+          timezone={settings.timezone}
+          nowMs={nowMs}
+          onClose={() => setDetailEvent(null)}
+          onEdit={(ev) => {
+            setEditingEvent(ev);
+            setModalOpen(true);
+          }}
+          onToggle={(id, isActive) => void onToggle(id, isActive)}
+        />
+      )}
 
       {modalOpen && (
         <EventModal

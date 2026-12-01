@@ -1,3 +1,62 @@
+export function formatTimeInTz(isoString: string, timeZone: string): string {
+  try {
+    const date = new Date(isoString);
+    return new Intl.DateTimeFormat("fr-FR", {
+      timeZone,
+      hour: "2-digit",
+      minute: "2-digit",
+    }).format(date);
+  } catch {
+    return "";
+  }
+}
+
+export function formatDateGroupKey(isoString: string, timeZone: string): string {
+  try {
+    const date = new Date(isoString);
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).formatToParts(date);
+    const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "00";
+    return `${get("year")}-${get("month")}-${get("day")}`;
+  } catch {
+    return isoString.slice(0, 10);
+  }
+}
+
+export function formatDateGroupLabel(
+  isoString: string,
+  timeZone: string,
+  nowMs: number
+): string {
+  try {
+    const key = formatDateGroupKey(isoString, timeZone);
+    const todayKey = formatDateGroupKey(new Date(nowMs).toISOString(), timeZone);
+    const tomorrowKey = formatDateGroupKey(
+      new Date(nowMs + 86_400_000).toISOString(),
+      timeZone
+    );
+
+    const dateLabel = new Intl.DateTimeFormat("fr-FR", {
+      timeZone,
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    }).format(new Date(isoString));
+
+    const capitalized = dateLabel.charAt(0).toUpperCase() + dateLabel.slice(1);
+    if (key === todayKey) return `Aujourd'hui - ${capitalized}`;
+    if (key === tomorrowKey) return `Demain - ${capitalized}`;
+    return capitalized;
+  } catch {
+    return isoString.slice(0, 10);
+  }
+}
+
 export function formatDateTimeInTz(isoString: string, timeZone: string): string {
   try {
     const date = new Date(isoString);
