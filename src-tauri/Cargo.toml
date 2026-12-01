@@ -1,6 +1,6 @@
 [package]
 name = "streamalert-tauri"
-version = "2.1.1"
+version = "2.1.2"
 description = "StreamAlert v2 - Application de rappels pour streams et événements"
 authors = ["Shieldish"]
 edition = "2021"

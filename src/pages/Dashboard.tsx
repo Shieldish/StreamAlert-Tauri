@@ -31,7 +31,7 @@ export function Dashboard({
         <div>
           <h1 className="page-title">Tableau de bord</h1>
           <p className="page-subtitle">
-            Suivi en temps réel ({settings.timezone}) —{" "}
+            Suivi en temps réel ({settings.timezone}) -{" "}
             {settings.notificationsPaused
               ? "Notifications en pause"
               : settings.notificationsEnabled

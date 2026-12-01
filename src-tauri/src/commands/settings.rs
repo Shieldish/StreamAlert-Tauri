@@ -44,7 +44,7 @@ pub fn test_notification(app: AppHandle, db: State<'_, Database>) -> Result<(), 
 
     app.notification()
         .builder()
-        .title("StreamAlert v2 — Test de notification")
+        .title("StreamAlert v2 - Test de notification")
         .body("Les notifications Windows natives avec sonnerie fonctionnent correctement !")
         .sound("Default")
         .show()

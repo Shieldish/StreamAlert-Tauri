@@ -115,7 +115,7 @@ export function EventModal({
               className="input"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Ex: World of Warships — Stream 15.11"
+              placeholder="Ex: World of Warships - Stream 15.11"
             />
           </div>
 
