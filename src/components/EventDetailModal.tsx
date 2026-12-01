@@ -1,7 +1,7 @@
 import { Bell, Calendar, Clock, ExternalLink, Globe, Info, X } from "lucide-react";
 import { api } from "../api/tauri";
 import type { Event } from "../types";
-import { formatCountdown, formatDateTimeInTz, formatTimeInTz } from "../utils/date";
+import { cleanTitle, formatCountdown, formatDateTimeInTz, formatTimeInTz } from "../utils/date";
 
 interface EventDetailModalProps {
   event: Event;
@@ -44,7 +44,7 @@ export function EventDetailModal({
                 {!event.isActive ? "Désactivé" : cd.label}
               </span>
             </div>
-            <h2 style={{ margin: 0, fontSize: 19, lineHeight: 1.3 }}>{event.title}</h2>
+            <h2 style={{ margin: 0, fontSize: 19, lineHeight: 1.3 }}>{cleanTitle(event.title)}</h2>
           </div>
           <button className="btn btn-sm" onClick={onClose} type="button">
             <X size={16} />

@@ -1,3 +1,7 @@
+export function cleanTitle(title: string): string {
+  return title.replace(/\s*—\s*/g, " - ");
+}
+
 export function formatTimeInTz(isoString: string, timeZone: string): string {
   try {
     const date = new Date(isoString);

@@ -15,6 +15,7 @@ import type { AppSettings, CreateEventInput, Event, UpdateEventInput } from "../
 import { EventDetailModal } from "../components/EventDetailModal";
 import { EventModal } from "../components/EventModal";
 import {
+  cleanTitle,
   formatCountdown,
   formatDateGroupKey,
   formatDateGroupLabel,
@@ -248,7 +249,7 @@ export function Events({
                             flexWrap: "wrap",
                           }}
                         >
-                          <span style={{ fontWeight: 700, fontSize: 15 }}>{ev.title}</span>
+                          <span style={{ fontWeight: 700, fontSize: 15 }}>{cleanTitle(ev.title)}</span>
                           {ev.isPreloaded && <span className="badge badge-accent">WoWS</span>}
                           <span
                             className={`badge ${
@@ -375,7 +376,7 @@ export function Events({
             >
               Voulez-vous vraiment supprimer l'événement{" "}
               <strong style={{ color: "var(--text-primary)" }}>
-                {eventToDelete.title}
+                {cleanTitle(eventToDelete.title)}
               </strong>{" "}
               ? Cette action est irréversible.
             </p>

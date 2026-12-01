@@ -4,6 +4,7 @@ import { api } from "../api/tauri";
 import { EventDetailModal } from "../components/EventDetailModal";
 import type { AppSettings, Event, ReminderLog } from "../types";
 import {
+  cleanTitle,
   formatCountdown,
   formatDateGroupKey,
   formatDateGroupLabel,
@@ -84,7 +85,7 @@ export function Dashboard({
               <Radio size={12} />
               Prochain stream
             </div>
-            <h2 style={{ margin: "0 0 6px", fontSize: 20 }}>{nextEvent.title}</h2>
+            <h2 style={{ margin: "0 0 6px", fontSize: 20 }}>{cleanTitle(nextEvent.title)}</h2>
             <div style={{ fontSize: 13, color: "var(--text-secondary)", marginBottom: 10 }}>
               {formatDateTimeInTz(nextEvent.startTime, settings.timezone)}
             </div>
@@ -169,7 +170,7 @@ export function Dashboard({
                           {formatTimeInTz(ev.startTime, settings.timezone)}
                         </div>
                         <div style={{ flex: 1, minWidth: 0 }}>
-                          <div style={{ fontWeight: 600, fontSize: 14 }}>{ev.title}</div>
+                          <div style={{ fontWeight: 600, fontSize: 14 }}>{cleanTitle(ev.title)}</div>
                         </div>
                         <span className={`badge ${cd.isLive ? "badge-danger" : "badge-accent"}`}>
                           {cd.label}
@@ -197,7 +198,7 @@ export function Dashboard({
               {logs.slice(0, 6).map((log) => (
                 <div key={log.id} className="event-item" style={{ padding: "10px 12px" }}>
                   <div>
-                    <div style={{ fontWeight: 600, fontSize: 13 }}>{log.eventTitle}</div>
+                    <div style={{ fontWeight: 600, fontSize: 13 }}>{cleanTitle(log.eventTitle)}</div>
                     <div style={{ fontSize: 11, color: "var(--text-muted)", marginTop: 2 }}>
                       <Bell size={10} style={{ marginRight: 4, verticalAlign: "middle" }} />
                       {log.offsetMinutes === 0 ? "Au démarrage" : `-${log.offsetMinutes} min`} •{" "}
