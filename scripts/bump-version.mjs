@@ -44,5 +44,13 @@ cargoToml = cargoToml.replace(
 );
 fs.writeFileSync(cargoTomlPath, cargoToml, "utf8");
 
+// 4. Update download links in README.md if present
+const readmePath = path.join(root, "README.md");
+if (fs.existsSync(readmePath)) {
+  let readme = fs.readFileSync(readmePath, "utf8");
+  readme = readme.replaceAll(`StreamAlert_${current}_`, `StreamAlert_${nextVersion}_`);
+  fs.writeFileSync(readmePath, readme, "utf8");
+}
+
 console.log(`Version bumped: ${current} -> ${nextVersion}`);
-console.log("Updated: package.json, src-tauri/tauri.conf.json, src-tauri/Cargo.toml");
+console.log("Updated: package.json, src-tauri/tauri.conf.json, src-tauri/Cargo.toml, README.md");
