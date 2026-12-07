@@ -2,6 +2,8 @@
 
 [![Dernière version](https://img.shields.io/github/v/release/Shieldish/StreamAlert-Tauri?label=Derni%C3%A8re%20version&color=0ea5e9&style=for-the-badge)](https://github.com/Shieldish/StreamAlert-Tauri/releases/latest)
 
+**Version actuelle :** `v2.2.3` - [Notes de version (CHANGELOG)](./CHANGELOG.md)
+
 Application desktop construite avec **Tauri 2** (backend **Rust** + frontend Web moderne), disponible pour Windows, Linux et macOS. Elle permet de gérer des événements programmés, précharger les streams *World of Warships* et envoyer des notifications natives avant leur démarrage.
 
 ---
