@@ -2,21 +2,24 @@
 
 [![Dernière version](https://img.shields.io/github/v/release/Shieldish/StreamAlert-Tauri?label=Derni%C3%A8re%20version&color=0ea5e9&style=for-the-badge)](https://github.com/Shieldish/StreamAlert-Tauri/releases/latest)
 
-Application desktop Windows 11 native construite avec **Tauri 2** (backend **Rust** + frontend Web moderne) pour gérer des événements programmés, précharger les streams *World of Warships* et envoyer des notifications natives avec sonnerie avant leur démarrage.
+Application desktop construite avec **Tauri 2** (backend **Rust** + frontend Web moderne), disponible pour Windows, Linux et macOS. Elle permet de gérer des événements programmés, précharger les streams *World of Warships* et envoyer des notifications natives avant leur démarrage.
 
 ---
 
-## ⬇️ Téléchargement rapide (Windows 11)
+## ⬇️ Téléchargement
 
-Téléchargez toujours automatiquement la **dernière version** disponible (aucune version figée) :
+Les installateurs Windows restent disponibles par liens directs. Les paquets Linux et macOS sont publiés sur la page de chaque version.
 
 | Format | Description | Lien direct (toujours à jour) |
 | :--- | :--- | :--- |
 | **Installateur Windows (`.exe`)** | Recommandé (NSIS) | [Télécharger StreamAlert-x64-setup.exe](https://github.com/Shieldish/StreamAlert-Tauri/releases/latest/download/StreamAlert-x64-setup.exe) |
 | **Installateur MSI (`.msi`)** | Package Windows Installer | [Télécharger StreamAlert-x64.msi](https://github.com/Shieldish/StreamAlert-Tauri/releases/latest/download/StreamAlert-x64.msi) |
+| **Linux (`.AppImage`)** | Image portable `x86_64` | [Télécharger StreamAlert-amd64.AppImage](https://github.com/Shieldish/StreamAlert-Tauri/releases/latest/download/StreamAlert-amd64.AppImage) |
+| **Linux (`.deb`)** | Paquet Debian / Ubuntu | [Télécharger StreamAlert-amd64.deb](https://github.com/Shieldish/StreamAlert-Tauri/releases/latest/download/StreamAlert-amd64.deb) |
+| **macOS (`.dmg`)** | Image disque Universal | [Télécharger StreamAlert-macos.dmg](https://github.com/Shieldish/StreamAlert-Tauri/releases/latest/download/StreamAlert-macos.dmg) |
 | **Page de la dernière Release** | Notes de version & fichiers | [Ouvrir la dernière Release](https://github.com/Shieldish/StreamAlert-Tauri/releases/latest) |
 
-> Les mises à jour suivantes s'installent directement en un clic depuis **Paramètres → Mises à jour & Version**.
+> Les mises à jour intégrées sont disponibles selon la plateforme et la configuration de signature. Sous macOS, macOS peut afficher un avertissement pour une application téléchargée qui n'est pas signée/notarisée par Apple.
 
 ---
 
@@ -32,7 +35,9 @@ Téléchargez toujours automatiquement la **dernière version** disponible (aucu
 
 - Rust & Cargo (`1.99+`)
 - Node.js (`22+`) et npm (`11+`)
-- WebView2 (inclus sous Windows 11)
+- Windows : WebView2 (inclus sous Windows 11)
+- Linux : dépendances Tauri, dont GTK 3 et WebKitGTK 4.1 (voir [les prérequis Tauri](https://v2.tauri.app/start/prerequisites/))
+- macOS : Xcode Command Line Tools
 
 ## Feuille de route & Historique
 
