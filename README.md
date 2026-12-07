@@ -1,6 +1,6 @@
-﻿# StreamAlert (Tauri 2)
+# StreamAlert (Tauri 2)
 
-[![Dernière version](https://img.shields.io/github/v/release/Shieldish/StreamAlert-Tauri?label=T%C3%A9l%C3%A9charger%20Windows%2011&color=0ea5e9&style=for-the-badge)](https://github.com/Shieldish/StreamAlert-Tauri/releases/latest)
+[![Dernière version](https://img.shields.io/github/v/release/Shieldish/StreamAlert-Tauri?label=Derni%C3%A8re%20version&color=0ea5e9&style=for-the-badge)](https://github.com/Shieldish/StreamAlert-Tauri/releases/latest)
 
 Application desktop Windows 11 native construite avec **Tauri 2** (backend **Rust** + frontend Web moderne) pour gérer des événements programmés, précharger les streams *World of Warships* et envoyer des notifications natives avec sonnerie avant leur démarrage.
 
@@ -8,13 +8,13 @@ Application desktop Windows 11 native construite avec **Tauri 2** (backend **Rus
 
 ## ⬇️ Téléchargement rapide (Windows 11)
 
-Téléchargez la dernière version compilée prête à installer (aucun outil requis) :
+Téléchargez toujours automatiquement la **dernière version** disponible (aucune version figée) :
 
-| Format | Description | Lien direct |
+| Format | Description | Lien direct (toujours à jour) |
 | :--- | :--- | :--- |
-| **Installateur Windows (`.exe`)** | Recommandé (NSIS, ~4,4 Mo) | [Télécharger StreamAlert_2.2.1_x64-setup.exe](https://github.com/Shieldish/StreamAlert-Tauri/releases/latest/download/StreamAlert_2.2.1_x64-setup.exe) |
-| **Installateur MSI (`.msi`)** | Package Windows Installer (~6,4 Mo) | [Télécharger StreamAlert_2.2.1_x64_en-US.msi](https://github.com/Shieldish/StreamAlert-Tauri/releases/latest/download/StreamAlert_2.2.1_x64_en-US.msi) |
-| **Toutes les versions** | Notes de version & historique | [Voir les Releases GitHub](https://github.com/Shieldish/StreamAlert-Tauri/releases) |
+| **Installateur Windows (`.exe`)** | Recommandé (NSIS) | [Télécharger StreamAlert-x64-setup.exe](https://github.com/Shieldish/StreamAlert-Tauri/releases/latest/download/StreamAlert-x64-setup.exe) |
+| **Installateur MSI (`.msi`)** | Package Windows Installer | [Télécharger StreamAlert-x64.msi](https://github.com/Shieldish/StreamAlert-Tauri/releases/latest/download/StreamAlert-x64.msi) |
+| **Page de la dernière Release** | Notes de version & fichiers | [Ouvrir la dernière Release](https://github.com/Shieldish/StreamAlert-Tauri/releases/latest) |
 
 > Les mises à jour suivantes s'installent directement en un clic depuis **Paramètres → Mises à jour & Version**.
 

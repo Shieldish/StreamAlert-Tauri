@@ -45,3 +45,19 @@ jobs:
           releaseBody: "Nouvelle version de StreamAlert v2. Voir CHANGELOG.md pour les détails."
           releaseDraft: false
           prerelease: false
+
+      - name: Upload versionless latest installer aliases
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $nsis = Get-ChildItem "src-tauri/target/release/bundle/nsis/*-setup.exe" | Select-Object -First 1
+          $msi  = Get-ChildItem "src-tauri/target/release/bundle/msi/*.msi" | Select-Object -First 1
+          if ($nsis) {
+            Copy-Item $nsis.FullName "StreamAlert-x64-setup.exe"
+            gh release upload $env:GITHUB_REF_NAME "StreamAlert-x64-setup.exe" --clobber
+          }
+          if ($msi) {
+            Copy-Item $msi.FullName "StreamAlert-x64.msi"
+            gh release upload $env:GITHUB_REF_NAME "StreamAlert-x64.msi" --clobber
+          }
