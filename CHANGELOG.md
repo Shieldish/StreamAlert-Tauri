@@ -2,6 +2,10 @@
 
 Toutes les modifications notables de **StreamAlert v2** sont documentées ici.
 
+## [2.2.3] - 2026-12-07
+### Ajouts & Corrections
+- Builds multiplateformes (Windows, Linux, macOS) avec alias de téléchargement directs sans numéro de version.
+
 ## [2.2.1] - 2026-12-01
 ### Corrections
 - Correction de l'ouverture des liens externes (Twitch, Discord, YouTube) dans le navigateur par défaut via la commande Rust `open_external_url`.
