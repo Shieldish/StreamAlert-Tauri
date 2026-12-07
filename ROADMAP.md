@@ -1,7 +1,7 @@
 # StreamAlert v2 (Tauri 2) — Cahier des charges et Roadmap
 
 **Version :** 2.0  
-**Plateforme cible :** Windows 11  
+**Plateformes cibles :** Windows 11, Linux et macOS
 **Backend :** Rust + Tauri 2  
 **Frontend :** Vite + TypeScript + React (ou Tailwind CSS)  
 **Fuseau horaire par défaut :** `Africa/Lome` (UTC+0)
@@ -93,5 +93,5 @@ StreamAlert-Tauri/
 
 ### Phase 7 — Tests & Distribution
 - [x] Tests unitaires et d'intégration Rust.
-- [x] Build de production (`npm run tauri build` -> `.exe` + installateur NSIS/MSI).
+- [x] Build de production Windows (`.exe`, NSIS/MSI), Linux (`.deb`/`.AppImage`) et macOS (`.dmg`) via GitHub Actions.
 - [x] Publier sur un nouveau dépôt GitHub dédié.

@@ -1,0 +1,90 @@
+name: Build StreamAlert
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-latest
+            args: ""
+            bundle-path: src-tauri/target/release/bundle
+          - platform: ubuntu-22.04
+            args: ""
+            bundle-path: src-tauri/target/release/bundle
+          - platform: macos-latest
+            args: "--target universal-apple-darwin"
+            bundle-path: src-tauri/target/universal-apple-darwin/release/bundle
+
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - name: Install Linux dependencies
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential \
+            file \
+            libappindicator3-dev \
+            librsvg2-dev \
+            libssl-dev \
+            libwebkit2gtk-4.1-dev \
+            libxdo-dev \
+            patchelf \
+            rpm
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Sanitize signing key (Windows)
+        if: matrix.platform == 'windows-latest'
+        shell: pwsh
+        env:
+          RAW_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+        run: |
+          $cleanKey = ($env:RAW_KEY -replace "\s+", "")
+          "TAURI_SIGNING_PRIVATE_KEY=$cleanKey" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Sanitize signing key (Linux and macOS)
+        if: matrix.platform != 'windows-latest'
+        shell: bash
+        env:
+          RAW_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+        run: |
+          clean_key=$(printf '%s' "$RAW_KEY" | tr -d '[:space:]')
+          echo "TAURI_SIGNING_PRIVATE_KEY=$clean_key" >> "$GITHUB_ENV"
+
+      - name: Build Tauri application
+        run: npm run tauri -- build ${{ matrix.args }}
+        env:
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+
+      - name: Upload build packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: StreamAlert-${{ matrix.platform }}
+          path: ${{ matrix.bundle-path }}
+          if-no-files-found: error
+          retention-days: 14

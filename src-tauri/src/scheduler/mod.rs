@@ -84,7 +84,7 @@ pub fn check_and_dispatch_reminders(app: &AppHandle, db: &Database) -> Result<()
                     .sound("Default")
                     .show()
                 {
-                    warn!("Échec notification Windows : {}", e);
+                    warn!("Échec de la notification : {}", e);
                 }
 
                 let payload = ReminderNotificationPayload {

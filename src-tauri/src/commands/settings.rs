@@ -52,7 +52,16 @@ pub fn open_external_url(url: String) -> Result<(), String> {
 
     #[cfg(not(target_os = "windows"))]
     {
-        let _ = trimmed;
+        #[cfg(target_os = "macos")]
+        let command = "open";
+        #[cfg(target_os = "linux")]
+        let command = "xdg-open";
+
+        #[cfg(any(target_os = "macos", target_os = "linux"))]
+        std::process::Command::new(command)
+            .arg(trimmed)
+            .spawn()
+            .map_err(|e| format!("Impossible d'ouvrir le lien : {}", e))?;
     }
 
     Ok(())
@@ -68,7 +77,7 @@ pub fn test_notification(app: AppHandle, db: State<'_, Database>) -> Result<(), 
     app.notification()
         .builder()
         .title("StreamAlert v2 - Test de notification")
-        .body("Les notifications Windows natives avec sonnerie fonctionnent correctement !")
+        .body("Les notifications natives fonctionnent correctement !")
         .sound("Default")
         .show()
         .map_err(|e| format!("Échec de l'envoi de la notification : {}", e))
