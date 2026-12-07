@@ -49,6 +49,7 @@ const readmePath = path.join(root, "README.md");
 if (fs.existsSync(readmePath)) {
   let readme = fs.readFileSync(readmePath, "utf8");
   readme = readme.replaceAll(`StreamAlert_${current}_`, `StreamAlert_${nextVersion}_`);
+  readme = readme.replaceAll(`v${current}`, `v${nextVersion}`);
   readme = readme.replace(
     /\*\*Version actuelle :\*\*\s*`v[^`]+`/,
     `**Version actuelle :** \`v${nextVersion}\``

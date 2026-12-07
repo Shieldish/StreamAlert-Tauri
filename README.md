@@ -1,6 +1,6 @@
 # StreamAlert (Tauri 2)
 
-[![Dernière version](https://img.shields.io/github/v/release/Shieldish/StreamAlert-Tauri?label=Derni%C3%A8re%20version&color=0ea5e9&style=for-the-badge)](https://github.com/Shieldish/StreamAlert-Tauri/releases/latest)
+[![Dernière version v2.2.3](https://img.shields.io/badge/Derni%C3%A8re%20version-v2.2.3-0ea5e9?style=for-the-badge)](https://github.com/Shieldish/StreamAlert-Tauri/releases/latest)
 
 **Version actuelle :** `v2.2.3` - [Notes de version (CHANGELOG)](./CHANGELOG.md)
 
